@@ -1,0 +1,207 @@
+/* ============================================================
+   SOTAD — Estilos Globales
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colores SOTAD extraídos del logo */
+  --green-bright: #4CAF50;
+  --green-mid:    #2E7D32;
+  --green-soft:   #A5D6A7;
+  --green-pale:   #E8F5E9;
+  --blue-logo:    #1565C0;
+  --blue-mid:     #1976D2;
+  --blue-soft:    #BBDEFB;
+  --orange-logo:  #F57C00;
+
+  /* UI Semánticos */
+  --color-completo:   #4CAF50;
+  --color-proceso:    #29B6F6;
+  --color-pendiente:  #EF5350;
+  --bg-completo:      #E8F5E9;
+  --bg-proceso:       #E1F5FE;
+  --bg-pendiente:     #FFEBEE;
+
+  /* Fondo y superficies */
+  --bg-page:   #E8EFF0;
+  --bg-card:   #FFFFFF;
+  --bg-sidebar:#FFFFFF;
+
+  /* Texto */
+  --text-primary:   #1A1A2E;
+  --text-secondary: #64748B;
+  --text-muted:     #94A3B8;
+
+  /* Bordes */
+  --border: #E2E8F0;
+
+  /* Tipografía */
+  --font: 'Nunito', sans-serif;
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Botones ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 20px; border: none; border-radius: var(--r-pill);
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all .2s; text-decoration: none;
+}
+.btn-primary   { background: var(--green-bright); color: #fff; }
+.btn-primary:hover { background: var(--green-mid); }
+.btn-outline   { background: transparent; border: 1.5px solid var(--green-bright); color: var(--green-bright); }
+.btn-outline:hover { background: var(--green-pale); }
+.btn-danger    { background: var(--color-pendiente); color: #fff; }
+.btn-sm        { padding: 6px 14px; font-size: 13px; }
+.btn-icon      { padding: 8px; border-radius: var(--r-sm); background: var(--bg-page); border: 1px solid var(--border); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: all .15s; }
+.btn-icon:hover{ background: var(--green-pale); color: var(--green-mid); }
+
+/* ── Inputs ── */
+.input-group { margin-bottom: 16px; }
+.input-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+.input-field {
+  width: 100%; padding: 12px 16px;
+  border: none; border-radius: var(--r-pill);
+  background: #EBEBEB; font-family: var(--font);
+  font-size: 14px; color: var(--text-primary); outline: none;
+  transition: box-shadow .2s;
+}
+.input-field:focus { box-shadow: 0 0 0 2.5px var(--green-bright); background: #fff; }
+.input-field::placeholder { color: var(--text-muted); }
+select.input-field { cursor: pointer; }
+
+/* ── Badges de estado ── */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 14px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.badge-completo  { background: var(--bg-completo); color: var(--color-completo); border: 1.5px solid var(--color-completo); }
+.badge-proceso   { background: var(--bg-proceso);  color: var(--color-proceso);  border: 1.5px solid var(--color-proceso); }
+.badge-pendiente { background: var(--bg-pendiente);color: var(--color-pendiente);border: 1.5px solid var(--color-pendiente); }
+
+/* ── Tarjetas ── */
+.card {
+  background: var(--bg-card); border-radius: var(--r-lg);
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+/* ── Avatar círculo ── */
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blue-soft); color: var(--blue-logo);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px; flex-shrink: 0;
+}
+.avatar-lg { width: 44px; height: 44px; font-size: 16px; }
+
+/* ── Tabla ── */
+.sotad-table { width: 100%; border-collapse: collapse; }
+.sotad-table th {
+  text-align: left; font-size: 12px; font-weight: 600;
+  color: var(--text-muted); padding: 10px 12px;
+  border-bottom: 1.5px solid var(--border);
+}
+.sotad-table td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+.sotad-table tr:last-child td { border-bottom: none; }
+.sotad-table tr:hover td { background: var(--green-pale); }
+
+/* ── Paginación ── */
+.pagination { display: flex; align-items: center; gap: 4px; justify-content: flex-end; padding: 12px; }
+.page-btn {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: #fff;
+  font-family: var(--font); font-size: 13px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); transition: all .15s;
+}
+.page-btn:hover  { border-color: var(--green-bright); color: var(--green-bright); }
+.page-btn.active { background: var(--green-bright); color: #fff; border-color: var(--green-bright); }
+.page-btn:disabled { opacity: .4; cursor: default; }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.hidden { display: none; }
+.modal-box {
+  background: #fff; border-radius: var(--r-xl); padding: 2rem;
+  width: 100%; max-width: 480px;
+  animation: popIn .2s ease;
+}
+@keyframes popIn { from{transform:scale(.95);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.modal-title { font-size: 18px; font-weight: 800; }
+.modal-close { background: var(--bg-page); border: none; border-radius: var(--r-sm); padding: 6px 10px; cursor: pointer; font-size: 18px; color: var(--text-secondary); }
+
+/* ── Toast ── */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--text-primary); color: #fff;
+  padding: 12px 20px; border-radius: var(--r-md);
+  font-size: 13px; font-weight: 600;
+  animation: slideToast .25s ease;
+  max-width: 320px;
+}
+.toast.success { background: var(--green-mid); }
+.toast.error   { background: var(--color-pendiente); }
+@keyframes slideToast { from{transform:translateX(110%)} to{transform:translateX(0)} }
+
+/* ── Utilidades ── */
+.hidden    { display: none !important; }
+.flex      { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.fw-700 { font-weight: 700; }
+.text-muted { color: var(--text-secondary); }
+.text-sm { font-size: 12px; }
+
+/* ─── MOBILE-FIRST ADDITIONS ──────────────────────────────── */
+
+/* Safe area insets for notch phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottom-nav { padding-bottom: env(safe-area-inset-bottom); height: calc(64px + env(safe-area-inset-bottom)); }
+  body        { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
+/* Touch targets mínimos 44px */
+.btn-icon, .bn-item, .page-btn { min-height: 44px; min-width: 44px; }
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Modal full-screen en mobile */
+@media (max-width: 480px) {
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-box     { border-radius: 20px 20px 0 0; max-height: 92dvh; max-height: 92vh; width: 100%; }
+}
+
+/* Inputs más grandes en mobile para evitar zoom en iOS */
+@media (max-width: 767px) {
+  .input-field { font-size: 16px !important; }
+}
+
+/* Error message */
+.error-msg { margin-top: 8px; }

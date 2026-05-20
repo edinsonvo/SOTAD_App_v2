@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOTAD — Mis Tareas</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+/* ─── BASE MOBILE ──────────────────────────────────────────── */
+body { background: #EAEEF0; padding-bottom: 72px; }
+
+/* ── Top bar ── */
+.topbar {
+  background: #fff; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-user  { display: flex; align-items: center; gap: 10px; }
+.topbar-name  { font-size: 14px; font-weight: 700; }
+.topbar-role  { font-size: 11px; color: var(--text-muted); }
+
+/* ── Main ── */
+.main { padding: 14px; }
+
+/* ── Banner bienvenida ── */
+.welcome-banner {
+  background: #fff; border-radius: var(--r-lg);
+  padding: 16px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06); overflow: hidden; position: relative;
+}
+.welcome-text-sm { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+.welcome-text-lg { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.welcome-illus   { flex-shrink: 0; }
+.welcome-bg      { position: absolute; right: -20px; bottom: -30px; width: 120px; height: 120px;
+                   background: var(--green-pale); border-radius: 50%; z-index: 0; }
+
+/* ── Stat cards ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 14px;
+}
+.stat-card-u {
+  background: #fff; border-radius: var(--r-lg);
+  padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  display: flex; align-items: center; gap: 10px;
+}
+.stat-icon { width: 40px; height: 40px; border-radius: var(--r-md);
+             display: flex; align-items: center; justify-content: center;
+             font-size: 20px; flex-shrink: 0; }
+.stat-icon.purple { background: #EDE7F6; color: #7B1FA2; }
+.stat-icon.teal   { background: #E0F7FA; color: #00838F; }
+.stat-icon.coral  { background: #FBE9E7; color: #D84315; }
+.stat-icon.green  { background: var(--green-pale); color: var(--green-mid); }
+.stat-num-u   { font-size: 20px; font-weight: 800; line-height: 1; }
+.stat-label-u { font-size: 10px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+/* ── Fecha ── */
+.page-date { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
+
+/* ── Search ── */
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-pill);
+  padding: 9px 14px; margin-bottom: 12px;
+}
+.search-wrap input { border:none; outline:none; font-family:var(--font); font-size:14px; background:transparent; width:100%; }
+
+/* ── Tarjetas tarea (mobile) ── */
+.task-cards { display: flex; flex-direction: column; gap: 10px; }
+.task-card-u {
+  background: #fff; border-radius: var(--r-lg);
+  padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.task-card-top   { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.task-card-name  { font-size: 14px; font-weight: 700; flex: 1; }
+.task-card-desc  { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.45; }
+.task-card-meta  { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.task-meta-item  { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+/* Estado selector */
+.estado-sel {
+  border: none; border-radius: var(--r-pill);
+  padding: 5px 14px; font-family: var(--font); font-size: 12px; font-weight: 700;
+  cursor: pointer; outline: none;
+}
+.estado-completo  { background: var(--bg-completo);  color: var(--color-completo); }
+.estado-proceso   { background: var(--bg-proceso);   color: var(--color-proceso); }
+.estado-pendiente { background: var(--bg-pendiente); color: var(--color-pendiente); }
+
+/* ── Bottom Nav ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #fff; border-top: 1px solid var(--border);
+  display: flex; align-items: stretch; height: 64px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.07);
+}
+.bn-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; cursor: pointer; color: var(--text-muted); font-size: 10px; font-weight: 600;
+  transition: all .15s; border: none; background: none; font-family: var(--font); padding: 6px 4px;
+}
+.bn-item i    { font-size: 22px; }
+.bn-item.active { color: var(--green-bright); }
+
+/* ── Secciones ── */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* ── Perfil ── */
+.profile-card {
+  background: #fff; border-radius: var(--r-lg);
+  padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  margin-bottom: 14px; text-align: center;
+}
+.profile-avatar-lg {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--blue-soft); color: var(--blue-logo);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800;
+}
+.profile-name  { font-size: 18px; font-weight: 800; }
+.profile-email { font-size: 13px; color: var(--text-muted); }
+.profile-role  { display: inline-block; padding: 4px 16px; border-radius: var(--r-pill);
+                 background: var(--green-pale); color: var(--green-mid); font-size: 12px; font-weight: 700; }
+.profile-stat  { display: flex; gap: 12px; margin-top: 4px; }
+.pstat         { text-align: center; }
+.pstat-num     { font-size: 20px; font-weight: 800; color: var(--green-mid); }
+.pstat-label   { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+/* ── DESKTOP (≥ 768px) ── */
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 200px; flex-shrink: 0; background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 0;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .sb-user  { display: flex; flex-direction: column; align-items: center; gap: 6px;
+               padding: 0 12px 16px; width: 100%; border-bottom: 1px solid var(--border); text-align: center; }
+  .sb-name  { font-size: 13px; font-weight: 700; }
+  .sb-role  { font-size: 11px; color: var(--text-muted); }
+  .sb-logo  { padding: 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .sb-logo-sub { font-size: 9px; color: var(--text-muted); letter-spacing: .3px; text-align: center; }
+  .sb-nav   { width: 100%; padding: 0 8px; display: flex; flex-direction: column; gap: 4px; }
+  .sb-link  {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border-radius: var(--r-md); font-size: 13px; font-weight: 600;
+    color: var(--text-secondary); cursor: pointer; transition: all .15s;
+    border: none; background: none; font-family: var(--font); width: 100%;
+  }
+  .sb-link:hover  { background: var(--green-pale); color: var(--green-mid); }
+  .sb-link.active { background: var(--green-pale); color: var(--green-bright); }
+  .sb-link i { font-size: 19px; }
+  .sb-bottom { margin-top: auto; padding: 12px; width: 100%; border-top: 1px solid var(--border); }
+  .sb-logout { width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+               background: none; border: 1px solid var(--border); border-radius: var(--r-md);
+               font-family: var(--font); font-size: 13px; font-weight: 600;
+               color: var(--text-secondary); cursor: pointer; transition: all .15s; }
+  .sb-logout:hover { background: #FFEBEE; color: var(--color-pendiente); border-color: var(--color-pendiente); }
+
+  /* Content area */
+  .content { flex: 1; padding: 20px; overflow-y: auto; }
+
+  /* Ocultar topbar, mostrar sidebar */
+  .topbar { display: none; }
+
+  /* Stats: 4 columnas */
+  .stats-row { grid-template-columns: repeat(4, 1fr); }
+
+  /* Tabla en vez de tarjetas */
+  .task-cards { display: none !important; }
+  .table-card-u {
+    display: block !important;
+    background: #fff; border-radius: var(--r-lg);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); overflow: hidden;
+  }
+  .table-wrap { overflow-x: auto; }
+
+  /* Search row con título */
+  .search-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .search-header-title { font-size: 15px; font-weight: 700; }
+  .search-wrap { margin-bottom: 0; width: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Top bar (mobile only) ── -->
+<header class="topbar">
+  <div class="topbar-user">
+    <div class="avatar" id="top-avatar">VR</div>
+    <div>
+      <div class="topbar-name" id="top-name">Valentina</div>
+      <div class="topbar-role">Miembro del hogar</div>
+    </div>
+  </div>
+  <div>
+    <svg width="60" height="30" viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,52 90,10 160,52" fill="#1565C0"/>
+      <polygon points="30,52 90,16 150,52" fill="#4CAF50"/>
+      <rect x="40" y="52" width="100" height="34" fill="#1976D2" rx="2"/>
+      <polygon points="62,52 90,35 118,52" fill="#4CAF50"/>
+      <rect x="68" y="52" width="44" height="20" fill="#81C784"/>
+      <circle cx="90" cy="60" r="10" fill="#fff" opacity=".9"/>
+      <polyline points="84,60 88,64 96,55" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="120" y="56" width="12" height="10" rx="2" fill="#BBDEFB" opacity=".8"/>
+      <path d="M72 22 Q76 18 80 22 Q76 20 72 22Z" fill="#F57C00"/>
+      <circle cx="79" cy="21" r="2" fill="#F57C00"/>
+      <text x="90" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#1565C0" text-anchor="middle" letter-spacing="2">SOTAD</text>
+    </svg>
+  </div>
+</header>
+
+<!-- ── Desktop layout ── -->
+<div class="layout">
+
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar" id="sidebar" style="display:none">
+    <div class="sb-user">
+      <div class="avatar avatar-lg" id="sb-avatar">VR</div>
+      <div class="sb-name" id="sb-name">Valentina</div>
+      <div class="sb-role">Miembro del hogar</div>
+    </div>
+    <div class="sb-logo">
+      <svg width="90" height="46" viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,52 90,10 160,52" fill="#1565C0"/>
+        <polygon points="30,52 90,16 150,52" fill="#4CAF50"/>
+        <rect x="40" y="52" width="100" height="34" fill="#1976D2" rx="2"/>
+        <polygon points="62,52 90,35 118,52" fill="#4CAF50"/>
+        <rect x="68" y="52" width="44" height="20" fill="#81C784"/>
+        <circle cx="90" cy="60" r="10" fill="#fff" opacity=".9"/>
+        <polyline points="84,60 88,64 96,55" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="120" y="56" width="12" height="10" rx="2" fill="#BBDEFB" opacity=".8"/>
+        <path d="M72 22 Q76 18 80 22 Q76 20 72 22Z" fill="#F57C00"/>
+        <circle cx="79" cy="21" r="2" fill="#F57C00"/>
+        <text x="90" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#1565C0" text-anchor="middle" letter-spacing="2">SOTAD</text>
+      </svg>
+      <span class="sb-logo-sub">Sistema Organizado de Tareas del Hogar</span>
+    </div>
+    <nav class="sb-nav">
+      <button class="sb-link active" data-sec="tareas"   onclick="showSection('tareas',this)">  <i class="ti ti-checklist"></i>Tareas</button>
+      <button class="sb-link"        data-sec="perfil"   onclick="showSection('perfil',this)">  <i class="ti ti-user-circle"></i>Mi perfil</button>
+    </nav>
+    <div class="sb-bottom">
+      <button class="sb-logout" onclick="logout()"><i class="ti ti-logout"></i> Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div class="content" id="content">
+    <div class="main">
+
+      <!-- ═══ TAREAS ═══ -->
+      <div id="section-tareas" class="page-section active">
+
+        <div class="page-date" id="fecha-hoy"></div>
+
+        <!-- Banner -->
+        <div class="welcome-banner">
+          <div style="position:relative;z-index:1">
+            <div class="welcome-text-sm">Bienvenido a</div>
+            <div class="welcome-text-lg">Tu area de tareas</div>
+          </div>
+          <div class="welcome-illus" style="position:relative;z-index:1">
+            <svg width="80" height="64" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="48" y="10" width="46" height="40" rx="4" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5"/>
+              <rect x="48" y="10" width="46" height="10" rx="4" fill="#4CAF50"/>
+              <line x1="58" y1="30" x2="84" y2="30" stroke="#4CAF50" stroke-width="1.5"/>
+              <line x1="58" y1="38" x2="84" y2="38" stroke="#4CAF50" stroke-width="1.5"/>
+              <circle cx="62" cy="30" r="2" fill="#4CAF50"/>
+              <circle cx="62" cy="38" r="2" fill="#4CAF50"/>
+              <circle cx="30" cy="18" r="10" fill="#FFCC80"/>
+              <rect x="18" y="28" width="24" height="28" rx="4" fill="#7B1FA2"/>
+              <line x1="18" y1="34" x2="8"  y2="46" stroke="#FFCC80" stroke-width="4" stroke-linecap="round"/>
+              <line x1="42" y1="34" x2="52" y2="42" stroke="#FFCC80" stroke-width="4" stroke-linecap="round"/>
+              <line x1="22" y1="56" x2="20" y2="72" stroke="#FFCC80" stroke-width="4" stroke-linecap="round"/>
+              <line x1="38" y1="56" x2="40" y2="72" stroke="#FFCC80" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="52" cy="58" r="10" fill="#4CAF50"/>
+              <polyline points="46,58 50,62 58,52" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="welcome-bg"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row" id="stats-row"></div>
+
+        <!-- Search + Tabla/Tarjetas -->
+        <div class="search-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <span style="font-size:15px;font-weight:700" class="desktop-only" id="table-label">Mis tareas</span>
+          <div class="search-wrap" style="flex:1;max-width:100%">
+            <i class="ti ti-search" style="color:var(--text-muted);font-size:16px"></i>
+            <input type="text" placeholder="Buscar tarea..." id="user-search" oninput="renderTareas()">
+          </div>
+        </div>
+
+        <!-- Mobile: tarjetas -->
+        <div class="task-cards" id="task-cards-u"></div>
+
+        <!-- Desktop: tabla -->
+        <div class="table-card-u" id="table-card-u" style="display:none">
+          <div class="table-wrap">
+            <table class="sotad-table">
+              <thead><tr>
+                <th>Nombre tarea</th><th>Descripción</th><th>Fecha</th><th>Hora</th><th>Estado</th>
+              </tr></thead>
+              <tbody id="user-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /section-tareas -->
+
+      <!-- ═══ PERFIL ═══ -->
+      <div id="section-perfil" class="page-section">
+        <div class="profile-card" id="profile-card"></div>
+        <div style="background:#fff;border-radius:var(--r-lg);padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+          <p style="font-size:14px;font-weight:700;margin-bottom:14px">Cambiar contraseña</p>
+          <div class="input-group"><label>Contraseña actual</label><input class="input-field" id="p-actual" type="password" placeholder="••••••"></div>
+          <div class="input-group"><label>Nueva contraseña</label><input class="input-field" id="p-nueva" type="password" placeholder="••••••"></div>
+          <div id="p-error" class="error-msg hidden" style="margin-bottom:8px"></div>
+          <button class="btn btn-primary" style="width:100%" onclick="cambiarPassword()"><i class="ti ti-lock"></i> Guardar contraseña</button>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /content -->
+</div><!-- /layout -->
+
+<!-- ── Bottom Nav (mobile) ── -->
+<nav class="bottom-nav">
+  <button class="bn-item active" data-sec="tareas" onclick="showSection('tareas',this)"><i class="ti ti-checklist"></i>Tareas</button>
+  <button class="bn-item"        data-sec="perfil" onclick="showSection('perfil',this)"><i class="ti ti-user-circle"></i>Perfil</button>
+  <button class="bn-item"        onclick="logout()"><i class="ti ti-logout"></i>Salir</button>
+</nav>
+
+<div class="toast-container" id="toasts"></div>
+<script src="../js/db.js"></script>
+<script>
+// ── Auth ─────────────────────────────────────────────────────
+DB.init();
+const session = DB.getSession();
+if (!session) { window.location.href = '../index.html'; }
+
+// ── Setup nombres ────────────────────────────────────────────
+const nombre = session.nombre.split(' ')[0];
+['top-avatar','sb-avatar'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=session.avatar||'?'; });
+['top-name','sb-name'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=nombre; });
+document.getElementById('fecha-hoy').textContent =
+  new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+// ── Responsive: sidebar en desktop ──────────────────────────
+const MQ = window.matchMedia('(min-width: 768px)');
+function applyLayout(e) {
+  const isDesktop = e.matches;
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.style.display = isDesktop ? 'flex' : 'none';
+  const tc = document.getElementById('table-card-u');
+  if (tc) tc.style.display = isDesktop ? 'block' : 'none';
+  const cards = document.getElementById('task-cards-u');
+  if (cards) cards.style.display = isDesktop ? 'none' : 'flex';
+  const lbl = document.getElementById('table-label');
+  if (lbl) lbl.style.display = isDesktop ? 'block' : 'none';
+  // En desktop el search-wrap no ocupa todo el ancho
+  const sw = document.querySelector('.search-wrap');
+  if (sw) { sw.style.maxWidth = isDesktop ? '240px' : '100%'; }
+}
+MQ.addEventListener('change', applyLayout);
+applyLayout(MQ);
+
+// ── Secciones ────────────────────────────────────────────────
+function showSection(id, el) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.bn-item,.sb-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('[data-sec="' + id + '"]').forEach(l => l.classList.add('active'));
+  if (id === 'tareas') renderTareas();
+  if (id === 'perfil') renderPerfil();
+}
+
+// ── Stats ────────────────────────────────────────────────────
+function renderStats() {
+  const tareas = DB.getTareasByUser(session.id);
+  const total  = tareas.length;
+  const proc   = tareas.filter(t => t.estado === 'En proceso').length;
+  const pend   = tareas.filter(t => t.estado === 'Pendiente').length;
+  const comp   = tareas.filter(t => t.estado === 'Completo').length;
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card-u">
+      <div class="stat-icon purple"><i class="ti ti-checklist"></i></div>
+      <div><div class="stat-num-u">${String(total).padStart(2,'0')}</div><div class="stat-label-u">Total</div></div>
+    </div>
+    <div class="stat-card-u">
+      <div class="stat-icon teal"><i class="ti ti-clock-play"></i></div>
+      <div><div class="stat-num-u">${String(proc).padStart(2,'0')}</div><div class="stat-label-u">En progreso</div></div>
+    </div>
+    <div class="stat-card-u">
+      <div class="stat-icon coral"><i class="ti ti-alert-circle"></i></div>
+      <div><div class="stat-num-u">${String(pend).padStart(2,'0')}</div><div class="stat-label-u">Pendientes</div></div>
+    </div>
+    <div class="stat-card-u">
+      <div class="stat-icon green"><i class="ti ti-circle-check"></i></div>
+      <div><div class="stat-num-u">${String(comp).padStart(2,'0')}</div><div class="stat-label-u">Completo</div></div>
+    </div>`;
+}
+
+// ── Tareas ────────────────────────────────────────────────────
+function renderTareas() {
+  renderStats();
+  const q = document.getElementById('user-search').value.toLowerCase();
+  const tareas = DB.getTareasByUser(session.id).filter(t =>
+    !q || t.nombre.toLowerCase().includes(q) || t.descripcion.toLowerCase().includes(q)
+  );
+
+  const estadoClass = { 'En proceso':'proceso', 'Completo':'completo', 'Pendiente':'pendiente' };
+
+  // Mobile: tarjetas
+  const cards = document.getElementById('task-cards-u');
+  if (cards) {
+    cards.innerHTML = tareas.length ? tareas.map(t => `
+      <div class="task-card-u">
+        <div class="task-card-top">
+          <div class="task-card-name">${t.nombre}</div>
+          <select class="estado-sel estado-${estadoClass[t.estado]||'pendiente'}" onchange="cambiarEstado('${t.id}',this)">
+            <option ${t.estado==='Pendiente'?'selected':''}>Pendiente</option>
+            <option ${t.estado==='En proceso'?'selected':''}>En proceso</option>
+            <option ${t.estado==='Completo'?'selected':''}>Completo</option>
+          </select>
+        </div>
+        <div class="task-card-desc">${t.descripcion}</div>
+        <div class="task-card-meta">
+          <span class="task-meta-item"><i class="ti ti-calendar" style="font-size:13px"></i>${t.fecha}</span>
+          <span class="task-meta-item"><i class="ti ti-clock" style="font-size:13px"></i>${t.hora}</span>
+        </div>
+      </div>`).join('')
+    : '<div style="text-align:center;padding:2rem;color:var(--text-muted)"><i class="ti ti-mood-happy" style="font-size:36px;display:block;margin-bottom:8px;opacity:.3"></i>Sin tareas asignadas</div>';
+  }
+
+  // Desktop: tabla
+  const tbody = document.getElementById('user-tbody');
+  if (tbody) {
+    tbody.innerHTML = tareas.length ? tareas.map(t => `
+      <tr>
+        <td><strong>${t.nombre}</strong></td>
+        <td style="max-width:200px;color:var(--text-secondary);font-size:12px">${t.descripcion}</td>
+        <td>${t.fecha}</td>
+        <td>${t.hora}</td>
+        <td>
+          <select class="estado-sel estado-${estadoClass[t.estado]||'pendiente'}" onchange="cambiarEstado('${t.id}',this)">
+            <option ${t.estado==='Pendiente'?'selected':''}>Pendiente</option>
+            <option ${t.estado==='En proceso'?'selected':''}>En proceso</option>
+            <option ${t.estado==='Completo'?'selected':''}>Completo</option>
+          </select>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">No tienes tareas asignadas aún.</td></tr>';
+  }
+}
+
+function cambiarEstado(id, sel) {
+  const map = { 'En proceso':'estado-proceso', 'Completo':'estado-completo', 'Pendiente':'estado-pendiente' };
+  sel.className = 'estado-sel ' + (map[sel.value] || 'estado-pendiente');
+  DB.updateTarea(id, { estado: sel.value });
+  renderStats();
+  toast('Estado actualizado ✓', 'success');
+}
+
+// ── Perfil ───────────────────────────────────────────────────
+function renderPerfil() {
+  const u      = DB.getUserById(session.id);
+  const tareas = DB.getTareasByUser(session.id);
+  const comp   = tareas.filter(t => t.estado === 'Completo').length;
+  const pend   = tareas.filter(t => t.estado === 'Pendiente').length;
+  document.getElementById('profile-card').innerHTML = `
+    <div class="profile-avatar-lg">${u.avatar}</div>
+    <div class="profile-name">${u.nombre}</div>
+    <div class="profile-email">${u.email}</div>
+    <span class="profile-role">${u.rol === 'admin' ? 'Administrador' : 'Miembro del hogar'}</span>
+    <div class="profile-stat">
+      <div class="pstat"><div class="pstat-num">${tareas.length}</div><div class="pstat-label">Tareas</div></div>
+      <div class="pstat"><div class="pstat-num" style="color:var(--green-bright)">${comp}</div><div class="pstat-label">Completas</div></div>
+      <div class="pstat"><div class="pstat-num" style="color:var(--color-pendiente)">${pend}</div><div class="pstat-label">Pendientes</div></div>
+    </div>`;
+}
+
+function cambiarPassword() {
+  const actual = document.getElementById('p-actual').value;
+  const nueva  = document.getElementById('p-nueva').value;
+  const errEl  = document.getElementById('p-error');
+  errEl.classList.add('hidden');
+  const u = DB.getUserById(session.id);
+  if (u.password !== actual) { errEl.textContent = 'La contraseña actual no es correcta.'; errEl.classList.remove('hidden'); return; }
+  if (nueva.length < 6)      { errEl.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.'; errEl.classList.remove('hidden'); return; }
+  DB.updateUser(session.id, { password: nueva });
+  document.getElementById('p-actual').value = '';
+  document.getElementById('p-nueva').value  = '';
+  toast('Contraseña actualizada ✓', 'success');
+}
+
+// ── Toast & Logout ───────────────────────────────────────────
+function toast(msg, type = '') {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg;
+  c.appendChild(el); setTimeout(() => el.remove(), 3000);
+}
+function logout() { DB.clearSession(); window.location.href = '../index.html'; }
+
+// Init
+renderTareas();
+</script>
+</body>
+</html>

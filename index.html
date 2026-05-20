@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOTAD — Iniciar sesión</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: #D0E4E6; }
+
+  .screen {
+    display: flex; flex-direction: column;
+    min-height: 100dvh; min-height: 100vh;
+    position: relative; overflow: hidden;
+  }
+
+  /* ── Blobs arriba (mobile: parte superior) ── */
+  .blob-top {
+    position: relative; width: 100%; height: 42vh; min-height: 220px;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50% 60% 70% 40% / 50% 40% 60% 50%; }
+  .blob-1 { width: 130%; height: 130%; top: -30%; left: -15%; background: #B2DFDB; opacity: .85; }
+  .blob-2 { width: 110%; height: 110%; top: -10%; left: -5%;  background: #4D7C60; opacity: .9;
+             border-radius: 40% 70% 50% 60% / 60% 40% 70% 50%; }
+  .blob-3 { width: 90%;  height: 90%;  top: 10%;  left: 5%;   background: #A5D6C8; opacity: .6;
+             border-radius: 60% 40% 55% 65% / 45% 65% 40% 60%; }
+
+  /* Logo centrado en el blob */
+  .logo-center {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; width: 200px;
+  }
+  .logo-tagline { font-size: 10px; color: #fff; font-weight: 600; letter-spacing: .4px;
+                  text-shadow: 0 1px 4px rgba(0,0,0,.35); text-align: center; white-space: nowrap; }
+
+  /* ── Panel formulario abajo ── */
+  .auth-panel {
+    flex: 1; background: #fff;
+    border-radius: 28px 28px 0 0;
+    padding: 28px 24px 32px;
+    overflow-y: auto;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.1);
+    display: flex; flex-direction: column;
+  }
+  .auth-title { font-size: 22px; font-weight: 800; margin-bottom: 22px; text-align: center; color: var(--text-primary); }
+
+  .forgot-link { display: block; text-align: right; font-size: 12px; color: var(--blue-mid);
+                 margin-top: -6px; margin-bottom: 16px; cursor: pointer; }
+  .auth-btn { width: 100%; padding: 15px; font-size: 16px; border-radius: var(--r-pill); margin-top: 6px; }
+  .switch-link { text-align: center; margin-top: 14px; font-size: 13px; color: var(--text-secondary); }
+  .switch-link a { color: var(--blue-mid); font-weight: 700; cursor: pointer; }
+  .error-msg { font-size: 12px; color: var(--color-pendiente); margin-top: 6px; font-weight: 600; }
+
+  /* Tablet / desktop: volver al split horizontal */
+  @media (min-width: 640px) {
+    html, body { overflow: auto; }
+    .screen { flex-direction: row; min-height: 100vh; overflow: hidden; }
+    .blob-top { width: 46%; height: 100vh; min-height: unset; }
+    .blob-1 { width: 100%; height: 100%; top: -10%; left: -10%; }
+    .blob-2 { width: 85%;  height: 90%;  top: 5%;   left: 0; }
+    .blob-3 { width: 70%;  height: 70%;  top: 25%;  left: 5%; }
+    .logo-center { bottom: 12%; left: 50%; }
+    .auth-panel {
+      flex: 1; border-radius: 0;
+      justify-content: center; box-shadow: none;
+      padding: 2rem 10%;
+    }
+    .auth-title { font-size: 26px; text-align: left; }
+  }
+</style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#007bff">
+</head>
+<body>
+<div class="screen">
+
+  <!-- Blobs + Logo -->
+  <div class="blob-top">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="logo-center">
+      <svg width="160" height="80" viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,52 90,10 160,52" fill="#1565C0" stroke="#fff" stroke-width="1"/>
+        <polygon points="30,52 90,16 150,52" fill="#4CAF50"/>
+        <rect x="40" y="52" width="100" height="34" fill="#1976D2" rx="2"/>
+        <polygon points="62,52 90,35 118,52" fill="#4CAF50"/>
+        <rect x="68" y="52" width="44" height="20" fill="#81C784"/>
+        <circle cx="90" cy="60" r="10" fill="#fff" opacity=".9"/>
+        <polyline points="84,60 88,64 96,55" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="120" y="56" width="12" height="10" rx="2" fill="#BBDEFB" opacity=".8"/>
+        <line x1="126" y1="56" x2="126" y2="66" stroke="#1565C0" stroke-width="1" opacity=".6"/>
+        <path d="M72 22 Q76 18 80 22 Q76 20 72 22Z" fill="#F57C00"/>
+        <circle cx="79" cy="21" r="2" fill="#F57C00"/>
+        <text x="90" y="96" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#fff" text-anchor="middle" letter-spacing="2">SOTAD</text>
+      </svg>
+      <span class="logo-tagline">Sistema Organizado de Tareas del Hogar</span>
+    </div>
+  </div>
+
+  <!-- Formulario -->
+  <div class="auth-panel">
+
+    <!-- LOGIN -->
+    <div id="form-login">
+      <h1 class="auth-title">Inicia sesión</h1>
+      <div class="input-group">
+        <label>Correo Electrónico</label>
+        <input type="email" class="input-field" id="login-email" placeholder="tucorreo@ejemplo.com" autocomplete="email" inputmode="email">
+      </div>
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" class="input-field" id="login-pass" placeholder="Tu contraseña" autocomplete="current-password">
+      </div>
+      <a class="forgot-link" href="#">¿Olvidaste tu contraseña?</a>
+      <div id="login-error" class="error-msg hidden"></div>
+      <button class="btn btn-primary auth-btn" onclick="doLogin()">Iniciar Sesión</button>
+      <p class="switch-link">¿No tienes cuenta? <a onclick="showRegister()">Crear cuenta</a></p>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="form-register" class="hidden">
+      <h1 class="auth-title">Crea tu cuenta</h1>
+      <div class="input-group">
+        <label>Nombre</label>
+        <input type="text" class="input-field" id="reg-nombre" placeholder="Escribe tu nombre de perfil" autocomplete="name">
+      </div>
+      <div class="input-group">
+        <label>Correo Electrónico</label>
+        <input type="email" class="input-field" id="reg-email" placeholder="Escribe un correo electronico valido" inputmode="email">
+      </div>
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" class="input-field" id="reg-pass" placeholder="Escribe una contraseña valida">
+      </div>
+      <div id="reg-error" class="error-msg hidden"></div>
+      <button class="btn btn-primary auth-btn" onclick="doRegister()">Crear Cuenta</button>
+      <p class="switch-link">¿Tienes cuenta? <a onclick="showLogin()">Inicia Sesion</a></p>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+<script src="js/db.js"></script>
+<script>
+  DB.init();
+  const session = DB.getSession();
+  if (session) redirect(session.rol);
+
+  function showLogin()    { document.getElementById('form-login').classList.remove('hidden'); document.getElementById('form-register').classList.add('hidden'); }
+  function showRegister() { document.getElementById('form-register').classList.remove('hidden'); document.getElementById('form-login').classList.add('hidden'); }
+
+  function doLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass  = document.getElementById('login-pass').value;
+    const errEl = document.getElementById('login-error');
+    errEl.classList.add('hidden');
+    if (!email || !pass) { showErr(errEl, 'Completa todos los campos.'); return; }
+    const user = DB.login(email, pass);
+    if (!user) { showErr(errEl, 'Correo o contraseña incorrectos.'); return; }
+    DB.setSession(user);
+    toast('¡Bienvenido, ' + user.nombre.split(' ')[0] + '!', 'success');
+    setTimeout(() => redirect(user.rol), 700);
+  }
+
+  function doRegister() {
+    const nombre = document.getElementById('reg-nombre').value.trim();
+    const email  = document.getElementById('reg-email').value.trim();
+    const pass   = document.getElementById('reg-pass').value;
+    const errEl  = document.getElementById('reg-error');
+    errEl.classList.add('hidden');
+    if (!nombre || !email || !pass) { showErr(errEl, 'Completa todos los campos.'); return; }
+    if (pass.length < 6) { showErr(errEl, 'La contraseña debe tener al menos 6 caracteres.'); return; }
+    const result = DB.register(nombre, email, pass);
+    if (result.error) { showErr(errEl, result.error); return; }
+    DB.setSession(result.user);
+    toast('¡Cuenta creada! Bienvenido 🎉', 'success');
+    setTimeout(() => redirect('miembro'), 700);
+  }
+
+  function redirect(rol) {
+    window.location.href = rol === 'admin' ? 'pages/admin.html' : 'pages/usuario.html';
+  }
+  function showErr(el, msg) { el.textContent = msg; el.classList.remove('hidden'); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    document.getElementById('form-login').classList.contains('hidden') ? doRegister() : doLogin();
+  });
+
+  function toast(msg, type = '') {
+    const c = document.getElementById('toasts');
+    const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg;
+    c.appendChild(el); setTimeout(() => el.remove(), 3000);
+  }
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('Service Worker registrado con éxito', reg))
+        .catch(err => console.error('Error al registrar el SW', err));
+    });
+  }
+</script>
+</body>
+</html>
